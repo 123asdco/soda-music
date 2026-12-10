@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 歌曲详情、歌词与相关推荐">
+  <title>歌曲详情 · 汽水音乐</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_page_detail">
+<div class="gjl_app">
+  <header class="gjl_header gjl_header_center" id="gjl_header">
+    <button class="gjl_icon_btn" id="gjl_back_btn" type="button" aria-label="返回">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-menu"></use></svg>
+    </button>
+    <span class="gjl_header_title">正在播放</span>
+    <div class="gjl_header_actions" style="margin-left:auto">
+      <a href="search.html" class="gjl_icon_btn" aria-label="搜索">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="gjl_main" id="gjl_detail_main">
+    <div class="gjl_skeleton" style="height:300px;border-radius:22px"></div>
+    <div class="gjl_skeleton" style="height:120px;margin-top:16px;border-radius:18px"></div>
+  </main>
+
+  <footer class="gjl_footer">
+    <div class="gjl_footer_line"></div>
+    <p>详情数据通过 URL 参数 id 调用 /api/songs/:id 加载</p>
+    <p>葛佳磊 24001010612 · 高级网页设计 I 三级项目</p>
+  </footer>
+
+  <nav class="gjl_tabbar" aria-label="底部导航">
+    <a href="index.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-compass"></use></svg>
+      <span>发现</span>
+    </a>
+    <a href="douyin.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+      <span>听抖音</span>
+    </a>
+    <button class="gjl_tabbar_play" id="gjl_play_btn" type="button" aria-label="播放"></button>
+    <a href="vip.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-crown"></use></svg>
+      <span>会员</span>
+    </a>
+    <a href="profile.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_detail.js"></script>
+</body>
+</html>

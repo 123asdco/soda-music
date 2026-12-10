@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 听抖音，适合「听」的视频">
+  <title>汽水音乐 · 听抖音</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_page_douyin">
+<div class="gjl_app">
+  <header class="gjl_header" id="gjl_header">
+    <h1 class="gjl_header_title">适合「听」的视频</h1>
+    <a href="search.html" class="gjl_icon_btn" aria-label="搜索">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+    </a>
+  </header>
+
+  <main class="gjl_main gjl_dy_main">
+    <div class="gjl_dy_tabs" id="gjl_dy_tabs">
+      <button type="button" class="gjl_dy_tab gjl_active" data-gjl_cid="0">推荐</button>
+    </div>
+
+    <div class="gjl_dy_quicks">
+      <button type="button" class="gjl_dy_quick" data-gjl_sheet="like">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-heart-fill"></use></svg>
+        <span>我喜欢的 <em id="gjl_dy_like_total">—</em></span>
+      </button>
+      <button type="button" class="gjl_dy_quick" data-gjl_sheet="fav">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-star"></use></svg>
+        <span>我收藏的 <em id="gjl_dy_fav_total">—</em></span>
+      </button>
+      <button type="button" class="gjl_dy_quick" data-gjl_sheet="history">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-clock"></use></svg>
+        <span>历史播放</span>
+      </button>
+    </div>
+
+    <div class="gjl_dy_feed" id="gjl_dy_feed">
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+      <div class="gjl_dy_card"><div class="gjl_dy_thumb gjl_dy_skel"></div></div>
+    </div>
+
+    <footer class="gjl_footer">
+      <div class="gjl_footer_line"></div>
+      <div class="gjl_footer_links">
+        <a href="index.html">发现音乐</a>
+        <a href="douyin.html">听抖音</a>
+        <a href="list.html">歌单</a>
+        <a href="search.html">搜索</a>
+        <a href="profile.html">个人中心</a>
+        <a href="about.html">关于我们</a>
+        <a href="admin.html">后台管理</a>
+      </div>
+      <p>汽水音乐 · 高级网页设计 I 三级项目</p>
+      <p>葛佳磊 24001010612 · 前端原生 HTML / CSS / JavaScript</p>
+      <p>数据由本地 Express + MySQL 提供 · 无任何 CDN 资源</p>
+    </footer>
+  </main>
+
+  <nav class="gjl_tabbar" aria-label="底部导航">
+    <a href="index.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-compass"></use></svg>
+      <span>发现</span>
+    </a>
+    <a href="douyin.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+      <span>听抖音</span>
+    </a>
+    <a href="detail.html?id=6" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      <span>音乐</span>
+    </a>
+    <a href="vip.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-crown"></use></svg>
+      <span>会员</span>
+    </a>
+    <a href="profile.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<div class="gjl_dy_sheet" id="gjl_dy_sheet" hidden>
+  <div class="gjl_dy_sheet_mask" id="gjl_dy_sheet_mask"></div>
+  <div class="gjl_dy_sheet_panel" role="dialog" aria-modal="true" aria-labelledby="gjl_dy_sheet_title">
+    <div class="gjl_dy_sheet_head">
+      <h3 id="gjl_dy_sheet_title">我喜欢的</h3>
+      <button type="button" class="gjl_dy_sheet_close" id="gjl_dy_sheet_close" aria-label="关闭">×</button>
+    </div>
+    <div class="gjl_dy_sheet_body" id="gjl_dy_sheet_body"></div>
+  </div>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_douyin.js"></script>
+</body>
+</html>

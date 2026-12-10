@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 按分类浏览歌曲与精选歌单">
+  <title>发现音乐 · 汽水音乐</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_page_list">
+<div class="gjl_app">
+  <header class="gjl_header" id="gjl_header">
+    <a href="index.html" class="gjl_brand">
+      <span class="gjl_brand_dot">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      </span>
+      汽水音乐
+    </a>
+    <div class="gjl_header_actions">
+      <a href="search.html" class="gjl_icon_btn" aria-label="搜索">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+      </a>
+      <a href="profile.html" class="gjl_icon_btn" id="gjl_header_user" aria-label="我的">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="gjl_main">
+    <div class="gjl_page_head">
+      <p class="gjl_page_eyebrow" id="gjl_list_eyebrow">DISCOVER</p>
+      <h1 class="gjl_page_title" id="gjl_list_title">发现音乐</h1>
+      <p class="gjl_page_desc" id="gjl_list_desc">按分类筛选，找到此刻最合适的声音。</p>
+    </div>
+
+    <section class="gjl_playlist_banner" id="gjl_playlist_banner" style="display:none"></section>
+
+    <section class="gjl_section" id="gjl_filter_panel">
+      <div class="gjl_search_bar">
+        <div class="gjl_search_input_wrap">
+          <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+          <input class="gjl_input gjl_search_input" id="gjl_list_search" type="search" placeholder="在结果中搜索歌名、歌手" autocomplete="off">
+        </div>
+      </div>
+      <div class="gjl_chips" id="gjl_list_tabs"></div>
+      <div class="gjl_result_head" id="gjl_list_result_head" style="margin-top:12px"></div>
+      <div class="gjl_song_list" id="gjl_song_list">
+        <div class="gjl_skeleton"></div>
+        <div class="gjl_skeleton" style="margin-top:8px"></div>
+        <div class="gjl_skeleton" style="margin-top:8px"></div>
+        <div class="gjl_skeleton" style="margin-top:8px"></div>
+      </div>
+      <div class="gjl_pagination" id="gjl_pagination"></div>
+    </section>
+  </main>
+
+  <footer class="gjl_footer">
+    <div class="gjl_footer_line"></div>
+    <p>汽水音乐 · 列表数据来自 /api/songs 与 /api/songs/search</p>
+    <p>葛佳磊 24001010612 · 高级网页设计 I 三级项目</p>
+  </footer>
+
+  <button class="gjl_backtop" id="gjl_backtop" type="button" aria-label="返回顶部" style="display:none">
+    <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-back"></use></svg>
+  </button>
+
+  <nav class="gjl_tabbar" aria-label="底部导航">
+    <a href="index.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-compass"></use></svg>
+      <span>发现</span>
+    </a>
+    <a href="douyin.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+      <span>听抖音</span>
+    </a>
+    <a href="detail.html?id=6" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      <span>音乐</span>
+    </a>
+    <a href="vip.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-crown"></use></svg>
+      <span>会员</span>
+    </a>
+    <a href="profile.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_list.js"></script>
+</body>
+</html>

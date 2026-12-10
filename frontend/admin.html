@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 后台管理控制台">
+  <title>后台管理 · 汽水音乐</title>
+  <link rel="stylesheet" href="css/gejialei_admin.css">
+</head>
+<body class="gjl_admin_body">
+<div class="gjl_admin_layout">
+  <aside class="gjl_sidebar">
+    <a href="admin.html" class="gjl_sidebar_brand">
+      <span class="gjl_sidebar_logo">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      </span>
+      <span>汽水后台</span>
+    </a>
+
+    <nav class="gjl_sidebar_nav" id="gjl_sidebar_nav">
+      <button type="button" class="gjl_sidebar_item gjl_active" data-gjl_view="dashboard">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chart"></use></svg>
+        <span>仪表盘</span>
+      </button>
+      <button type="button" class="gjl_sidebar_item" data-gjl_view="songs">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+        <span>歌曲管理</span>
+      </button>
+      <button type="button" class="gjl_sidebar_item" data-gjl_view="playlists">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-list"></use></svg>
+        <span>歌单管理</span>
+      </button>
+      <button type="button" class="gjl_sidebar_item" data-gjl_view="users">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+        <span>用户管理</span>
+      </button>
+    </nav>
+
+    <div class="gjl_sidebar_footer">
+      <div class="gjl_sidebar_user">
+        <div class="gjl_sidebar_avatar" id="gjl_sidebar_avatar">A</div>
+        <div class="gjl_sidebar_user_info">
+          <strong id="gjl_sidebar_name">加载中…</strong>
+          <span id="gjl_sidebar_role">ADMIN</span>
+        </div>
+      </div>
+      <a href="index.html" class="gjl_sidebar_link">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-home"></use></svg>
+        <span>返回前台</span>
+      </a>
+      <button type="button" class="gjl_sidebar_link" id="gjl_admin_logout" style="width:100%">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-logout"></use></svg>
+        <span>退出登录</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="gjl_admin_main">
+    <header class="gjl_topbar">
+      <div>
+        <p class="gjl_admin_eyebrow">ADMIN CONSOLE</p>
+        <h1 class="gjl_admin_title" id="gjl_admin_title">数据仪表盘</h1>
+        <p class="gjl_admin_desc" id="gjl_admin_desc">歌曲、歌单与用户数据总览，图表由统计接口真实驱动。</p>
+      </div>
+      <div class="gjl_topbar_actions">
+        <a href="index.html" class="gjl_admin_btn" target="_blank" rel="noopener">
+          <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-eye"></use></svg>
+          查看前台
+        </a>
+        <button type="button" class="gjl_admin_btn gjl_primary" id="gjl_admin_refresh">
+          <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-refresh"></use></svg>
+          刷新数据
+        </button>
+      </div>
+    </header>
+
+    <section class="gjl_view" id="gjl_view_dashboard">
+      <div class="gjl_stat_grid">
+        <div class="gjl_stat_card">
+          <div class="gjl_stat_top"><span>歌曲总数</span><div class="gjl_stat_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg></div></div>
+          <p class="gjl_stat_value" id="gjl_stat_songs">--</p>
+          <p class="gjl_stat_hint">gjl_song 表</p>
+        </div>
+        <div class="gjl_stat_card">
+          <div class="gjl_stat_top"><span>歌单总数</span><div class="gjl_stat_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-list"></use></svg></div></div>
+          <p class="gjl_stat_value" id="gjl_stat_playlists">--</p>
+          <p class="gjl_stat_hint">gjl_playlist 表</p>
+        </div>
+        <div class="gjl_stat_card">
+          <div class="gjl_stat_top"><span>注册用户</span><div class="gjl_stat_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg></div></div>
+          <p class="gjl_stat_value" id="gjl_stat_users">--</p>
+          <p class="gjl_stat_hint">gjl_user 表</p>
+        </div>
+        <div class="gjl_stat_card">
+          <div class="gjl_stat_top"><span>累计播放</span><div class="gjl_stat_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-headphones"></use></svg></div></div>
+          <p class="gjl_stat_value" id="gjl_stat_plays">--</p>
+          <p class="gjl_stat_hint">gjl_plays 字段求和</p>
+        </div>
+      </div>
+
+      <div class="gjl_chart_grid">
+        <div class="gjl_admin_panel">
+          <div class="gjl_admin_panel_head">
+            <span class="gjl_admin_panel_title">
+              <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chart"></use></svg>
+              各分类歌曲数量
+            </span>
+            <span class="gjl_admin_panel_sub">/api/admin/stats/overview</span>
+          </div>
+          <div class="gjl_chart" id="gjl_chart_category"></div>
+        </div>
+        <div class="gjl_admin_panel">
+          <div class="gjl_admin_panel_head">
+            <span class="gjl_admin_panel_title">
+              <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-calendar"></use></svg>
+              近 7 天新增用户
+            </span>
+            <span class="gjl_admin_panel_sub">来自 gjl_user.gjl_created_at</span>
+          </div>
+          <div class="gjl_chart" id="gjl_chart_trend"></div>
+        </div>
+      </div>
+
+      <div class="gjl_admin_panel">
+        <div class="gjl_admin_panel_head">
+          <span class="gjl_admin_panel_title">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-sparkles"></use></svg>
+            热门歌曲 TOP5
+          </span>
+          <span class="gjl_admin_panel_sub">按播放量排序</span>
+        </div>
+        <div id="gjl_top_songs"></div>
+      </div>
+    </section>
+
+    <section class="gjl_view" id="gjl_view_songs" hidden>
+      <div class="gjl_admin_panel">
+        <div class="gjl_table_toolbar">
+          <form class="gjl_table_search" id="gjl_song_search_form">
+            <input id="gjl_song_kw" type="search" placeholder="搜索歌名 / 歌手 / 专辑">
+            <button type="submit" class="gjl_admin_btn">
+              <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+              搜索
+            </button>
+          </form>
+          <button type="button" class="gjl_admin_btn gjl_primary" id="gjl_song_add">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-plus"></use></svg>
+            新增歌曲
+          </button>
+        </div>
+        <div class="gjl_table_wrap">
+          <table class="gjl_table">
+            <thead><tr>
+              <th>ID</th><th>封面</th><th>歌曲 / 歌手</th><th>分类</th><th>时长</th><th>播放量</th><th>操作</th>
+            </tr></thead>
+            <tbody id="gjl_song_tbody"></tbody>
+          </table>
+        </div>
+        <div class="gjl_admin_pagination" id="gjl_song_pagination"></div>
+      </div>
+    </section>
+
+    <section class="gjl_view" id="gjl_view_playlists" hidden>
+      <div class="gjl_admin_panel">
+        <div class="gjl_table_toolbar">
+          <form class="gjl_table_search" id="gjl_playlist_search_form">
+            <input id="gjl_playlist_kw" type="search" placeholder="搜索歌单名称 / 标签">
+            <button type="submit" class="gjl_admin_btn">
+              <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+              搜索
+            </button>
+          </form>
+          <button type="button" class="gjl_admin_btn gjl_primary" id="gjl_playlist_add">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-plus"></use></svg>
+            新增歌单
+          </button>
+        </div>
+        <div class="gjl_table_wrap">
+          <table class="gjl_table">
+            <thead><tr>
+              <th>ID</th><th>封面</th><th>歌单</th><th>标签</th><th>歌曲数</th><th>播放量</th><th>操作</th>
+            </tr></thead>
+            <tbody id="gjl_playlist_tbody"></tbody>
+          </table>
+        </div>
+        <div class="gjl_admin_pagination" id="gjl_playlist_pagination"></div>
+      </div>
+    </section>
+
+    <section class="gjl_view" id="gjl_view_users" hidden>
+      <div class="gjl_admin_panel">
+        <div class="gjl_table_toolbar">
+          <form class="gjl_table_search" id="gjl_user_search_form">
+            <input id="gjl_user_kw" type="search" placeholder="搜索用户名 / 昵称 / 邮箱">
+            <button type="submit" class="gjl_admin_btn">
+              <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+              搜索
+            </button>
+          </form>
+          <button type="button" class="gjl_admin_btn gjl_primary" id="gjl_user_add">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-plus"></use></svg>
+            新增用户
+          </button>
+        </div>
+        <div class="gjl_table_wrap">
+          <table class="gjl_table">
+            <thead><tr>
+              <th>ID</th><th>用户</th><th>邮箱</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th>
+            </tr></thead>
+            <tbody id="gjl_user_tbody"></tbody>
+          </table>
+        </div>
+        <div class="gjl_admin_pagination" id="gjl_user_pagination"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="gjl_modal" id="gjl_modal" aria-hidden="true">
+  <div class="gjl_modal_box">
+    <header class="gjl_modal_head">
+      <h2 id="gjl_modal_title">编辑</h2>
+      <button type="button" class="gjl_modal_close" id="gjl_modal_close" aria-label="关闭">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-close"></use></svg>
+      </button>
+    </header>
+    <form id="gjl_modal_form">
+      <div class="gjl_modal_body" id="gjl_modal_body"></div>
+      <footer class="gjl_modal_foot">
+        <button type="button" class="gjl_admin_btn" id="gjl_modal_cancel">取消</button>
+        <button type="submit" class="gjl_admin_btn gjl_primary" id="gjl_modal_save">保存</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div class="gjl_gate" id="gjl_gate" hidden>
+  <div class="gjl_gate_box">
+    <div class="gjl_gate_icon">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+    </div>
+    <h2>无法进入后台</h2>
+    <p id="gjl_gate_msg">请使用管理员账号登录后再访问。</p>
+    <div class="gjl_gate_actions">
+      <a class="gjl_admin_btn gjl_primary" href="login.html?redirect=admin.html">去登录</a>
+      <a class="gjl_admin_btn" href="index.html">返回前台</a>
+    </div>
+  </div>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/echarts.min.js"></script>
+<script src="js/gjl_admin.js"></script>
+</body>
+</html>

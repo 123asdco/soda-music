@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 年轻人的移动音乐社区，发现热歌、歌单与 AI 选歌">
+  <title>汽水音乐 · 发现好音乐</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_page_index">
+<div class="gjl_app">
+  <header class="gjl_disc_top" id="gjl_disc_top">
+    <div class="gjl_disc_bar">
+      <a class="gjl_disc_search" href="search.html">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-search"></use></svg>
+        <span>搜索歌曲、歌手、歌单</span>
+      </a>
+      <a class="gjl_disc_me" href="profile.html" aria-label="我的">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      </a>
+    </div>
+    <div class="gjl_disc_tabs" id="gjl_disc_tabs">
+      <button type="button" class="gjl_disc_tab gjl_active" data-gjl_panel="explore">模式探索</button>
+      <button type="button" class="gjl_disc_tab" data-gjl_panel="activity">活动中心</button>
+    </div>
+  </header>
+
+  <main class="gjl_main gjl_disc_main">
+    <section class="gjl_disc_panel" id="gjl_panel_explore">
+      <div class="gjl_feed" id="gjl_feed">
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+        <div class="gjl_feed_card gjl_feed_skel"></div>
+      </div>
+    </section>
+
+    <section class="gjl_disc_panel" id="gjl_panel_activity" hidden>
+      <section class="gjl_hero" id="gjl_hero" aria-label="今日推荐轮播">
+        <canvas class="gjl_canvas" id="gjl_canvas"></canvas>
+        <div class="gjl_hero_track" id="gjl_hero_track">
+          <a class="gjl_slide" href="detail.html?id=6" style="background-image:url('images/cover-6.jpg')">
+            <span class="gjl_slide_mask"></span>
+            <div class="gjl_slide_content">
+              <span class="gjl_slide_tag">今日主打</span>
+              <h2 class="gjl_slide_title">逆风生长</h2>
+              <p class="gjl_slide_meta">黑胶少年 · 少年说 · 说唱</p>
+              <span class="gjl_slide_btn">
+                <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+                立即收听
+              </span>
+            </div>
+          </a>
+          <a class="gjl_slide" href="detail.html?id=1" style="background-image:url('images/cover-1.jpg')">
+            <span class="gjl_slide_mask"></span>
+            <div class="gjl_slide_content">
+              <span class="gjl_slide_tag">夏日限定</span>
+              <h2 class="gjl_slide_title">夏日晚风</h2>
+              <p class="gjl_slide_meta">林晚 · 夏日限定 · 流行</p>
+              <span class="gjl_slide_btn">
+                <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+                立即收听
+              </span>
+            </div>
+          </a>
+          <a class="gjl_slide" href="detail.html?id=2" style="background-image:url('images/cover-2.jpg')">
+            <span class="gjl_slide_mask"></span>
+            <div class="gjl_slide_content">
+              <span class="gjl_slide_tag">深夜电波</span>
+              <h2 class="gjl_slide_title">霓虹脉冲</h2>
+              <p class="gjl_slide_meta">电子羊 · 夜行模式 · 电子</p>
+              <span class="gjl_slide_btn">
+                <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+                立即收听
+              </span>
+            </div>
+          </a>
+        </div>
+        <div class="gjl_hero_dots" id="gjl_hero_dots">
+          <button class="gjl_hero_dot gjl_active" type="button" aria-label="第 1 张"></button>
+          <button class="gjl_hero_dot" type="button" aria-label="第 2 张"></button>
+          <button class="gjl_hero_dot" type="button" aria-label="第 3 张"></button>
+        </div>
+      </section>
+
+      <section class="gjl_section">
+        <div class="gjl_section_head">
+          <h2 class="gjl_section_title">心情电台<small>按分类找到今天的 BGM</small></h2>
+          <a href="list.html" class="gjl_section_more">
+            全部
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chevron-right"></use></svg>
+          </a>
+        </div>
+        <div class="gjl_chips" id="gjl_category_tabs"></div>
+        <div class="gjl_song_list" id="gjl_hot_list" style="margin-top:10px">
+          <div class="gjl_skeleton"></div>
+          <div class="gjl_skeleton" style="margin-top:8px"></div>
+          <div class="gjl_skeleton" style="margin-top:8px"></div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="gjl_footer">
+      <div class="gjl_footer_line"></div>
+      <div class="gjl_footer_links">
+        <a href="index.html">发现音乐</a>
+        <a href="list.html">歌单</a>
+        <a href="search.html">搜索</a>
+        <a href="profile.html">个人中心</a>
+        <a href="about.html">关于我们</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="admin.html">后台管理</a>
+      </div>
+      <p>汽水音乐 · 高级网页设计 I 三级项目</p>
+      <p>葛佳磊 24001010612 · 前端原生 HTML / CSS / JavaScript</p>
+      <p>数据由本地 Express + MySQL 提供 · 无任何 CDN 资源</p>
+    </footer>
+  </main>
+
+  <nav class="gjl_tabbar" aria-label="底部导航">
+    <a href="index.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-compass"></use></svg>
+      <span>发现</span>
+    </a>
+    <a href="douyin.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+      <span>听抖音</span>
+    </a>
+    <a href="detail.html?id=6" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      <span>音乐</span>
+    </a>
+    <a href="vip.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-crown"></use></svg>
+      <span>会员</span>
+    </a>
+    <a href="profile.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_index.js"></script>
+</body>
+</html>

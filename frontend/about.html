@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于汽水音乐 · 项目介绍、功能亮点与常见问题">
+  <title>关于 · 汽水音乐</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_page_about">
+<div class="gjl_app">
+  <header class="gjl_header gjl_header_center" id="gjl_header">
+    <a href="index.html" class="gjl_icon_btn" aria-label="返回首页">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-back"></use></svg>
+    </a>
+    <span class="gjl_header_title">关于汽水音乐</span>
+  </header>
+
+  <main class="gjl_main">
+    <section class="gjl_about_hero">
+      <p class="gjl_page_eyebrow">ABOUT SODA</p>
+      <h1 class="gjl_about_title">把喜欢的音乐<br><em>装进一罐汽水里</em></h1>
+      <p class="gjl_about_desc">汽水音乐是一个面向年轻人的移动端音乐网站。原生 HTML5 / CSS3 / ES6+ 构建，数据由本地 Express + MySQL 提供，并接入大模型实现 AI 选歌助手。</p>
+      <div class="gjl_about_stats">
+        <div class="gjl_about_stat"><strong id="gjl_about_songs">--</strong><span>收录歌曲</span></div>
+        <div class="gjl_about_stat"><strong id="gjl_about_playlists">--</strong><span>精选歌单</span></div>
+        <div class="gjl_about_stat"><strong id="gjl_about_categories">--</strong><span>音乐分类</span></div>
+      </div>
+    </section>
+
+    <section class="gjl_section">
+      <div class="gjl_section_head">
+        <h2 class="gjl_section_title">功能亮点<small>WHAT WE BUILT</small></h2>
+      </div>
+      <div class="gjl_panel" style="margin-top:0;padding:4px 16px">
+        <div class="gjl_feature_row">
+          <div class="gjl_feature_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+          </div>
+          <div><p class="gjl_feature_title">数据驱动渲染</p>
+            <p class="gjl_feature_desc">列表、详情、搜索数据全部来自真实接口，详情页通过 URL id 加载。</p></div>
+        </div>
+        <div class="gjl_feature_row">
+          <div class="gjl_feature_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-heart"></use></svg>
+          </div>
+          <div><p class="gjl_feature_title">收藏与登录态</p>
+            <p class="gjl_feature_desc">Token 保存在 localStorage，密码 bcrypt 加密，图形验证码防止暴力登录。</p></div>
+        </div>
+        <div class="gjl_feature_row">
+          <div class="gjl_feature_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-sparkles"></use></svg>
+          </div>
+          <div><p class="gjl_feature_title">AI 选歌助手</p>
+            <p class="gjl_feature_desc">后端代理大模型，根据心情和场景推荐站内歌曲，密钥不出现在前端。</p></div>
+        </div>
+        <div class="gjl_feature_row">
+          <div class="gjl_feature_icon">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chart"></use></svg>
+          </div>
+          <div><p class="gjl_feature_title">后台与数据可视化</p>
+            <p class="gjl_feature_desc">歌曲、歌单、用户三实体 CRUD，ECharts 仪表盘读取真实统计数据。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gjl_section">
+      <div class="gjl_section_head">
+        <h2 class="gjl_section_title">技术栈<small>NO FRAMEWORK · NO CDN</small></h2>
+      </div>
+      <div class="gjl_tech_tags">
+        <span class="gjl_tech_tag">HTML5</span>
+        <span class="gjl_tech_tag">CSS3 Flex / Grid</span>
+        <span class="gjl_tech_tag">原生 JavaScript ES6+</span>
+        <span class="gjl_tech_tag">Canvas 动画</span>
+        <span class="gjl_tech_tag">Node.js + Express</span>
+        <span class="gjl_tech_tag">MySQL 8</span>
+        <span class="gjl_tech_tag">RESTful API</span>
+        <span class="gjl_tech_tag">ECharts 本地版</span>
+        <span class="gjl_tech_tag">bcrypt 密码加密</span>
+        <span class="gjl_tech_tag">大模型 API</span>
+      </div>
+    </section>
+
+    <section class="gjl_section">
+      <div class="gjl_section_head">
+        <h2 class="gjl_section_title">常见问题<small>FAQ</small></h2>
+      </div>
+      <div class="gjl_panel" style="margin-top:0;padding:4px 16px">
+        <div class="gjl_accordion_item gjl_open">
+          <button class="gjl_accordion_head" type="button">
+            收藏的歌曲会保存在哪里？
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chevron-right"></use></svg>
+          </button>
+          <div class="gjl_accordion_body"><p>收藏记录写入 MySQL 的 gjl_favorite 表，登录后可在「我的」页面查看，随时取消收藏。</p></div>
+        </div>
+        <div class="gjl_accordion_item">
+          <button class="gjl_accordion_head" type="button">
+            为什么听歌时没有真实音频？
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chevron-right"></use></svg>
+          </button>
+          <div class="gjl_accordion_body"><p>本项目重点是网页设计与前后端交互，播放器使用进度条与歌词滚动模拟播放效果，不包含版权音频文件。</p></div>
+        </div>
+        <div class="gjl_accordion_item">
+          <button class="gjl_accordion_head" type="button">
+            AI 助手用的是什么模型？
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chevron-right"></use></svg>
+          </button>
+          <div class="gjl_accordion_body"><p>后端通过硅基流动接口调用大模型，模型名称与密钥配置在 backend/.env 中。未配置密钥时会自动降级为本地推荐。</p></div>
+        </div>
+        <div class="gjl_accordion_item">
+          <button class="gjl_accordion_head" type="button">
+            如何进入后台管理？
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-chevron-right"></use></svg>
+          </button>
+          <div class="gjl_accordion_body"><p>使用管理员账号登录后，会跳转到 admin.html。后台接口均校验 Token 与管理员角色，未登录访问会被拦截。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gjl_section">
+      <div class="gjl_panel" style="margin-top:0;text-align:center;padding:22px 18px">
+        <div class="gjl_auth_logo" style="margin-bottom:12px">
+          <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+        </div>
+        <p style="font-size:15px;font-weight:700">汽水音乐 v1.0</p>
+        <p style="font-size:11.5px;color:var(--gjl_sub);margin-top:4px">高级网页设计 I · 三级项目 · 移动端网站</p>
+        <p style="font-size:11px;color:var(--gjl_sub_2);margin-top:8px">葛佳磊 · 24001010612 · DeepSeek-V4.1-Flash 辅助开发</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gjl_footer">
+    <div class="gjl_footer_line"></div>
+    <p>图片、图标、字体全部本地存放，无任何 CDN 引用</p>
+    <p>葛佳磊 24001010612 · 高级网页设计 I 三级项目</p>
+  </footer>
+
+  <button class="gjl_backtop" id="gjl_backtop" type="button" aria-label="返回顶部">
+    <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-back"></use></svg>
+  </button>
+
+  <nav class="gjl_tabbar" aria-label="底部导航">
+    <a href="index.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-compass"></use></svg>
+      <span>发现</span>
+    </a>
+    <a href="douyin.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-play"></use></svg>
+      <span>听抖音</span>
+    </a>
+    <a href="detail.html?id=6" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-music"></use></svg>
+      <span>音乐</span>
+    </a>
+    <a href="vip.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-crown"></use></svg>
+      <span>会员</span>
+    </a>
+    <a href="profile.html" class="gjl_tabbar_item">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_about.js"></script>
+</body>
+</html>

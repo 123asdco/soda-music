@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- 姓名：葛佳磊 | 学号：24001010612 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="汽水音乐 · 注册新账号">
+  <title>注册 · 汽水音乐</title>
+  <link rel="stylesheet" href="css/gejialei.css">
+</head>
+<body class="gjl_body gjl_front gjl_no_ai gjl_page_register">
+<div class="gjl_app">
+  <header class="gjl_header gjl_header_center" id="gjl_header">
+    <a href="login.html" class="gjl_icon_btn" aria-label="返回登录">
+      <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-back"></use></svg>
+    </a>
+    <span class="gjl_header_title">注册</span>
+  </header>
+
+  <main class="gjl_main gjl_auth_page" style="padding-top:78px">
+    <section class="gjl_auth_brand" style="padding-top:6px">
+      <div class="gjl_auth_logo">
+        <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-sparkles"></use></svg>
+      </div>
+      <h1 class="gjl_auth_title">加入汽水音乐</h1>
+      <p class="gjl_auth_sub">注册即可收藏喜欢的歌，创建属于你的情绪歌单</p>
+    </section>
+
+    <form class="gjl_auth_card" id="gjl_register_form" novalidate>
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_username">用户名 <span class="gjl_pwd_hint">字母开头，3-20 位</span></label>
+        <input class="gjl_input" id="gjl_reg_username" type="text" placeholder="例如 soda_2026"
+               autocomplete="username" maxlength="20">
+        <p class="gjl_error_text" id="gjl_err_reg_username"></p>
+      </div>
+
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_nickname">昵称</label>
+        <input class="gjl_input" id="gjl_reg_nickname" type="text" placeholder="2-20 位，展示在个人中心"
+               maxlength="20">
+        <p class="gjl_error_text" id="gjl_err_reg_nickname"></p>
+      </div>
+
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_email">邮箱 <span class="gjl_pwd_hint">选填</span></label>
+        <input class="gjl_input" id="gjl_reg_email" type="email" placeholder="name@example.com"
+               autocomplete="email" maxlength="60">
+        <p class="gjl_error_text" id="gjl_err_reg_email"></p>
+      </div>
+
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_password">密码 <span class="gjl_pwd_hint">6-24 位</span></label>
+        <div class="gjl_input_wrap">
+          <input class="gjl_input" id="gjl_reg_password" type="password" placeholder="请输入密码"
+                 autocomplete="new-password" maxlength="24" style="padding-right:48px">
+          <button class="gjl_eye_btn" type="button" data-gjl_eye="gjl_reg_password" aria-label="显示密码">
+            <svg class="gjl_svg" aria-hidden="true"><use href="images/icons/gjl-icons.svg#gjl-eye"></use></svg>
+          </button>
+        </div>
+        <p class="gjl_error_text" id="gjl_err_reg_password"></p>
+      </div>
+
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_confirm">确认密码</label>
+        <input class="gjl_input" id="gjl_reg_confirm" type="password" placeholder="再次输入密码"
+               autocomplete="new-password" maxlength="24">
+        <p class="gjl_error_text" id="gjl_err_reg_confirm"></p>
+      </div>
+
+      <div class="gjl_field">
+        <label class="gjl_label" for="gjl_reg_captcha">
+          图形验证码
+          <button class="gjl_history_clear" id="gjl_refresh_captcha" type="button">换一张</button>
+        </label>
+        <div class="gjl_captcha_row">
+          <input class="gjl_input" id="gjl_reg_captcha" type="text" placeholder="4 位验证码"
+                 maxlength="4" autocomplete="off">
+          <img class="gjl_captcha_img" id="gjl_captcha_img" alt="图形验证码" title="点击刷新">
+        </div>
+        <p class="gjl_error_text" id="gjl_err_reg_captcha"></p>
+      </div>
+
+      <button class="gjl_btn gjl_btn_primary gjl_btn_block gjl_auth_submit" id="gjl_register_submit" type="submit">
+        注册并登录
+      </button>
+
+      <p class="gjl_auth_switch">已有账号？<a href="login.html">返回登录</a></p>
+    </form>
+  </main>
+
+  <footer class="gjl_footer">
+    <div class="gjl_footer_line"></div>
+    <p>注册信息通过 /api/user/register 写入 MySQL，密码 bcrypt 加密</p>
+    <p>葛佳磊 24001010612 · 高级网页设计 I 三级项目</p>
+  </footer>
+</div>
+
+<div class="gjl_toast" id="gjl_toast"></div>
+<script src="js/gjl_common.js"></script>
+<script src="js/gjl_auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "soda-music",
+  "version": "1.0.0",
+  "description": "汽水音乐 · 移动端音乐网站（高级网页设计I 三级项目）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node scripts/gjl_init_db.js",
+    "covers": "node scripts/gjl_make_covers.js"
+  },
+  "author": "gjl 24001010612",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}
