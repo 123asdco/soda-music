@@ -140,7 +140,12 @@
   }
 
   async function gjl_loadPlaylist() {
-    document.getElementById('gjl_filter_panel').style.display = 'none';
+    var gjl_filter = document.getElementById('gjl_filter_panel');
+    var gjl_searchBar = gjl_filter.querySelector('.gjl_search_bar');
+    if (gjl_searchBar) {
+      gjl_searchBar.style.display = 'none';
+    }
+    document.getElementById('gjl_list_tabs').style.display = 'none';
     document.getElementById('gjl_list_eyebrow').textContent = 'PLAYLIST';
     document.getElementById('gjl_list_title').textContent = '歌单详情';
     document.getElementById('gjl_list_desc').textContent = '一份歌单，一种情绪。';
